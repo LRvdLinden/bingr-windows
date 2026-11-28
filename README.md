@@ -9,8 +9,8 @@ servers (M3U, Xtream, MAC), Live TV, films en series, profielen, Mijn lijst en s
   Nederlands of Engels volgens de taal van Windows, met snelkoppeling in Start en verwijderen via *Apps*.
 - **App-gegevens:** naam *Bingr*, uitgever *PixelForges*, identifier `nl.lrvdlinden.bingr.windows`, icoon uit de
   Bingr-brand (`bingr-beheer/presskit/brand/app-icons/AppIcon-1024.png`, met afgeronde hoeken; `src-tauri/icons/`).
-- **Versie:** `version.properties` (`BINGR_VERSION=1.0.1`, `BINGR_BUILD=140`); bestandsversie van app en installer
-  `1.0.1.140`. Zie [CLAUDE.md](CLAUDE.md) voor de buildnummer-reeks.
+- **Versie:** `version.properties` (`BINGR_VERSION=1.1.3`, `BINGR_BUILD=194`); bestandsversie van app en installer
+  `1.1.3.194`. Zie [CLAUDE.md](CLAUDE.md) voor de buildnummer-reeks.
 
 ## Aanpak: live webspeler in plaats van een gebundelde kopie
 
