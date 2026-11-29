@@ -61,6 +61,11 @@ jobs:
             src-tauri
             tools/navtest
 
+      - name: Vertalingen (alle talen)
+        run: |
+          node tools/check_strings.js
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+
       - name: Unit-tests (navigatie)
         run: |
           cargo test --manifest-path tools/navtest/Cargo.toml 2>&1 | Tee-Object "$env:RUNNER_TEMP\logs\navtest.log"
