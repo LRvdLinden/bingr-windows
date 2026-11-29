@@ -4,10 +4,24 @@ Alle versies van Bingr voor Windows (installer voor Windows 10 en 11). De app to
 
 Per build, ingedeeld per apparaatsoort: **Nieuw**, **Verbeterd** en **Opgelost**.
 
+## Versie 1.1.3 · Build 197
+_29 november 2026_
+
+### Alle apps en de website
+
+**Verbeterd**
+
+- Live TV-gids opgeruimd: één menuknop met Alle zenders (kies een andere categorie), Radio, Multiview en Lijstweergave, een aparte zoekknop, alleen de gekozen dag als pil en alleen de dagen waarvan terugkijk-historie is. Programmategels tonen een afbeelding van het programma waar de gids die meegeeft.
+- Nergens meer emoji's: pictogrammen in de app zijn nu echte iconen.
+
 ## Versie 1.1.3 · Build 196
 _28 november 2026_
 
 ### Alle apps en de website
+
+**Nieuw**
+
+- Een rode banner "Nieuwe aflevering(en)" op de cover in Verder kijken en Mijn lijst.
 
 **Verbeterd**
 
