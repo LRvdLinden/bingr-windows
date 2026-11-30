@@ -2,31 +2,30 @@
 
 Alle versies van Bingr voor Windows (installer voor Windows 10 en 11). De app toont de webspeler van bingr.online: verbeteringen daaraan staan bij de website op [bingr.online/changelog](https://bingr.online/changelog/). iPhone, iPad, Apple TV en Mac: [iptv-ios-appletv](https://github.com/LRvdLinden/iptv-ios-appletv/blob/main/CHANGELOG.md) · Android en Android TV: [bingr-android](https://github.com/LRvdLinden/bingr-android/blob/main/CHANGELOG.md).
 
-Per build, ingedeeld per apparaatsoort: **Nieuw**, **Verbeterd** en **Opgelost**.
+Per versie (met het nieuwste buildnummer van die versie), ingedeeld per apparaatsoort: **Nieuw**, **Verbeterd** en **Opgelost**.
 
 ## Versie 1.1.4 · Build 205
 _30 november 2026_
+
+### iOS, iPadOS, tvOS, macOS en Server
+
+**Verbeterd**
+
+- TestFlight: een nieuw account krijgt 3 dagen volledige toegang, daarna kies je een plan. De 48 uur zonder plan gaan pas na die 3 dagen lopen.
 
 ### Windows
 
 **Verbeterd**
 
 - Trakt: wat je kijkt in de webspeler komt betrouwbaarder in je Trakt-geschiedenis, ook bij opnieuw kijken en bij een haperende verbinding.
+- Versie 1.1.4, gelijk aan de andere Bingr-apps.
 
 ### Server
 
 **Opgelost**
 
 - De Trakt-koppeling in je account blijft behouden als meerdere apparaten tegelijk verversen.
-
-## Versie 1.1.4 · Build 202
-_30 november 2026_
-
-### Windows
-
-**Verbeterd**
-
-- Versie 1.1.4, gelijk aan de andere Bingr-apps.
+- Accounts die een proef of abonnement hadden dat is afgelopen of niet is verlengd, krijgen de 48 uur zonder plan pas vanaf het einde daarvan, niet meer vanaf het aanmaken van het account. Een account dat nooit een plan had, telt zoals eerder vanaf het aanmaken.
 
 ## Versie 1.1.3 · Build 201
 _29 november 2026_
@@ -83,7 +82,7 @@ _29 november 2026_
 - Geen Chinese, Japanse, Koreaanse of andere niet-Latijnse tekens meer in de nieuwsbrief en het maandoverzicht: een titel met zulke tekens wordt vervangen door de originele Latijnse titel of overgeslagen, en omschrijvingen en genres met zulke tekens blijven weg.
 - Een account zonder plan kan ook niet meer via de server een nieuwe server toevoegen of een tv koppelen (foutmelding activation_required), zoals de apps al niets konden zonder plan.
 
-## Versie 1.0.4 · Build 161
+## Versie 1.0.4 · Build 163
 _2 november 2026_
 
 ### iOS, iPadOS, macOS, Android, Windows en Website
@@ -92,17 +91,8 @@ _2 november 2026_
 
 - Onderaan in Instellingen staat nu de kaart Meer apps van de ontwikkelaar, die lrvdlinden.app opent
 
-## Versie 1.0.3 · Build 158
-_31 oktober 2026_
-
-### Windows en Website
-
-**Opgelost**
-
-- Profielen met veel bekeken titels vullen de opslag van de browser niet meer, zodat je ingelogd blijft en je apparaat niet opnieuw meetelt
-
-## Versie 1.0.3 · Build 157
-_30 oktober 2026_
+## Versie 1.0.3 · Build 159
+_1 november 2026_
 
 ### Alle apps, de website en de server
 
@@ -113,15 +103,6 @@ _30 oktober 2026_
 
 ### Alle apps en de website
 
-**Verbeterd**
-
-- Met Gratis wordt je voortgang wel bewaard en blijft hervatten werken, zodat Verder kijken er na het upgraden meteen is; bestaande kinderprofielen blijven beschermd en ondertitels uit de stream blijven gratis
-
-## Versie 1.0.3 · Build 154
-_30 oktober 2026_
-
-### Alle apps en de website
-
 **Nieuw**
 
 - Gezien geldt nu op al je servers: dezelfde film of aflevering staat overal als gezien, en wat je al gezien had gaat mee
@@ -129,6 +110,7 @@ _30 oktober 2026_
 
 **Verbeterd**
 
+- Met Gratis wordt je voortgang wel bewaard en blijft hervatten werken, zodat Verder kijken er na het upgraden meteen is; bestaande kinderprofielen blijven beschermd en ondertitels uit de stream blijven gratis
 - Gezien en niet-gezien gaan via een wachtrij naar Trakt en komen er ook aan na een netwerkstoring of herstart, met dezelfde grens voor gezien als in Bingr
 - Trakt-vinkjes kloppen beter: koppelen via het TMDB-nummer van je server en IMDb, ook titels zonder IMDb-nummer, en zoeken gebruikt alleen een treffer met de juiste titel en het juiste jaar
 - Wijzigingen in Trakt komen sneller binnen: elke 15 minuten en bij terugkeer naar de app
@@ -138,16 +120,35 @@ _30 oktober 2026_
 - Trakt blijft gekoppeld: de koppeling wordt alleen vernieuwd als het nodig is en een mislukte vernieuwing logt je niet meer op al je apparaten uit
 - Titels als NCIS: Hawaii, Blade Runner 2049 en Sub Zero worden niet meer ingekort
 
-## Versie 1.0.2 · Build 153
-_30 oktober 2026_
-
-### Alle apps en de website
+### Windows en Website
 
 **Opgelost**
 
-- Landaanduidingen tussen streepjes zoals ┃NL┃, ｜DE｜, |4K| en | MULTI / LINGO | staan nergens meer: niet in zendernamen, categorieën, titels, afleveringen, de tv-gids, de speler, zoeken of meldingen
+- Profielen met veel bekeken titels vullen de opslag van de browser niet meer, zodat je ingelogd blijft en je apparaat niet opnieuw meetelt
 
-## Versie 1.0.2 · Build 152
+### Website en Server
+
+**Nieuw**
+
+- Bij de downloadknoppen zie je nu in een rode badge welke versie live staat en welke bèta het nieuwst is
+
+### Server
+
+**Nieuw**
+
+- Maandrecap "Jouw maand op Bingr" voor Lifetime: op de 1e van de maand om 20:00 je kijkmaand per mail, met je toptitels, je eerste en laatste titel en de volgende aflevering
+- Maandoverzicht per e-mail: op de laatste dag van de maand om 18:00 wat er de volgende maand nieuw komt in de bioscoop, op streaming en digitaal en aan nieuwe series en seizoenen
+
+**Verbeterd**
+
+- Een pushmelding die even niet lukt, wordt later automatisch opnieuw verstuurd
+- E-mails worden betrouwbaarder verstuurd; een tijdelijke storing bij de mailserver laat geen mails meer wegvallen
+
+**Opgelost**
+
+- Pushmeldingen naar iPhone, iPad en Mac komen weer allemaal aan; Apple weigerde er veel omdat de server te vaak opnieuw inlogde
+
+## Versie 1.0.2 · Build 153
 _30 oktober 2026_
 
 ### Alle apps en de website
@@ -155,6 +156,10 @@ _30 oktober 2026_
 **Nieuw**
 
 - Nieuwe rij Nu in de bioscoop op Home: de populairste films die nu in de bioscoop draaien, meteen af te spelen als ze op je server staan
+
+**Opgelost**
+
+- Landaanduidingen tussen streepjes zoals ┃NL┃, ｜DE｜, |4K| en | MULTI / LINGO | staan nergens meer: niet in zendernamen, categorieën, titels, afleveringen, de tv-gids, de speler, zoeken of meldingen
 
 ### Windows, Website en Server
 
@@ -190,128 +195,40 @@ _25 oktober 2026_
 **Nieuw**
 
 - Nieuwe rij Zenders op Home met de logo's van je eigen zenders: je recente zenders en favorieten eerst, met het programma van nu eronder; klikken start de zender meteen
+- Op Home een rij Ontdek categorieën met posters, een gekleurde balk en het logo van de streamingdienst
+- Support in de app (Instellingen → Support): je tickets in Open, In behandeling en Gesloten bekijken, reageren, sluiten en een nieuw ticket maken, met een badge bij een nieuw antwoord
+- Diagnose in Instellingen: startdiagnose en app-diagnose met je apparaat, systeem, netwerk, opslag en geheugen, zonder persoonsgegevens met één knop naar support te sturen
+- Servers vernieuwen in het profielmenu, boven Wissel profiel
+- Na het kiezen van een profiel vraagt Bingr of je je servers nu wilt bijwerken (Nu bijwerken of Later); je bewaarde lijst staat meteen klaar
+- Nieuwe instelling Servers laden bij openen: Vragen, Altijd of Nooit, alleen handmatig (per apparaat)
 
 **Verbeterd**
 
 - Een titel of zender die op meerdere servers staat, staat maar één keer in de rijen op Home, uit de bron in je taal; de andere servers kies je op de detailpagina
-
-### Windows en Website
-
-**Verbeterd**
-
-- Synchroniseren van Mijn lijst, voortgang en geschiedenis gebeurt op de achtergrond, zonder haperingen, ook bij een groot profiel
-
-## Versie 1.0.1 · Build 150
-_25 oktober 2026_
-
-### Alle apps en de website
-
-**Verbeterd**
-
 - Categorieën met dezelfde naam worden één categorie, zonder dubbele titels en met de talen als label; aan- en uitzetten geldt voor alle bronnen tegelijk
+- Zoeken vindt meer: losse woorden in elke volgorde, zonder accenten en voorvoegsels en met een kleine typefout
+- Zoeken doorzoekt ook de catalogi van Stremio-add-ons
+- Een heel grote catalogus wordt in kleine stukjes ingelezen en toegepast, zodat de app blijft reageren en minder geheugen gebruikt
+- Diagnose in de taal van de app, met de langste hapering, het bijwerken per server, geleverd naast zichtbaar en haperingen tijdens het afspelen
+- De startdiagnose toont bovenaan of de start goed, traag of vastgelopen was, met app-tijd los van wachten op jou en de vorige start
+- Bij vastlopen legt de diagnose vast welke taak het was en of de app op de voorgrond stond
+- De diagnose toont per server of zenders, films en series geleverd zijn, leeg waren, mislukten of allemaal verborgen zijn, plus de soort verbinding en de opslag als één totaal
+- Een diagnose naar support bevat altijd de startdiagnose van deze en de vorige start
+- Instellingen opnieuw ingedeeld in tabs: Algemeen, Afspelen, Taal en ondertitels, Servers, Profielen en kinderslot, Account, Koppelingen, Support, Diagnose en Over
+- De tv-gids wordt samen met je servers bijgewerkt; is hij verlopen, dan zie je een melding met Bijwerken
+- Windows-apparaten heten Windows, met een eigen icoon, in de apparatenlijst en bij Wie kijkt er nu
+- Geen automatisch verversen op tijd meer: de vernieuwtermijn (elke dag, week enz.) is vervallen; je kiest zelf wanneer, of vernieuwt handmatig
+- Bijwerken gaat één server tegelijk op de achtergrond, de open server eerst, en nooit tijdens het afspelen
+- Nieuw op Bingr staat op de plek van Nieuw toegevoegd, met Film of Serie op elke tegel
+- Verder kijken toont de cover van de film of serie
 
 **Opgelost**
 
 - Taal-, land- en kwaliteitsaanduidingen zoals "| NL |", "MULTI / LINGO", "[EN]" of "4K" verdwijnen overal uit de namen van categorieën, en namen in hoofdletters krijgen nette hoofdletters
 - Ontdek categorieën toont Netflix niet meer twee keer en toont de logo's van streamingdiensten weer
-
-## Versie 1.0.1 · Build 149
-_25 oktober 2026_
-
-### Alle apps en de website
-
-**Nieuw**
-
-- Op Home een rij Ontdek categorieën met posters, een gekleurde balk en het logo van de streamingdienst
-
-**Verbeterd**
-
-- Zoeken vindt meer: losse woorden in elke volgorde, zonder accenten en voorvoegsels en met een kleine typefout
-- Zoeken doorzoekt ook de catalogi van Stremio-add-ons
-
-**Opgelost**
-
 - Geen haperingen meer bij sync toepassen en bewaren: datums worden niet meer per item opnieuw opgemaakt
-
-### iOS, iPadOS, tvOS, macOS, Windows en Website
-
-**Verbeterd**
-
-- Zoeken toont ook treffers uit verborgen categorieën, onderaan
-
-### Android, Android TV, Windows en Website
-
-**Verbeterd**
-
-- Grote servers laden sneller en met veel minder geheugen; verborgen categorieën worden niet meer ingelezen
-
-## Versie 1.0.1 · Build 148
-_25 oktober 2026_
-
-### Alle apps en de website
-
-**Verbeterd**
-
-- Een heel grote catalogus wordt in kleine stukjes ingelezen en toegepast, zodat de app blijft reageren en minder geheugen gebruikt
-- Diagnose in de taal van de app, met de langste hapering, het bijwerken per server, geleverd naast zichtbaar en haperingen tijdens het afspelen
-
-### Server
-
-**Verbeterd**
-
-- Een diagnose bij een supportvraag laat nu zien waar de app bij het starten en bijwerken op wacht, hoeveel van je catalogus verborgen is en of het afspelen haperde
-- Mails van Bingr: de afbeelding staat niet meer in een donker kader en een afbeelding die niet laadt geeft geen groot leeg vlak meer
-
-## Versie 1.0.1 · Build 147
-_24 oktober 2026_
-
-### Alle apps en de website
-
-**Verbeterd**
-
-- De startdiagnose toont bovenaan of de start goed, traag of vastgelopen was, met app-tijd los van wachten op jou en de vorige start
-- Bij vastlopen legt de diagnose vast welke taak het was en of de app op de voorgrond stond
-- De diagnose toont per server of zenders, films en series geleverd zijn, leeg waren, mislukten of allemaal verborgen zijn, plus de soort verbinding en de opslag als één totaal
-- Een diagnose naar support bevat altijd de startdiagnose van deze en de vorige start
-
-**Opgelost**
-
 - Na het starten loopt Bingr niet meer vast bij een grote bibliotheek: zwaar werk zoals sorteren, filteren, Mijn lijst, de tv-gids, opslaan en pincodes gebeurt op de achtergrond of in kleine stukjes
-
-### iOS, iPadOS, tvOS, macOS, Windows en Website
-
-**Opgelost**
-
-- Series en films van grote of trage Xtream-servers worden los van elkaar opgehaald, met meer tijd en een nieuwe poging; een trage serieslijst houdt films en zenders niet meer op
-
-### Website en Server
-
-**Verbeterd**
-
-- Statuspagina: een mislukte build geeft niet meer meteen een grote storing; alleen de echte build telt, en pas na twee mislukte builds op rij (of na 2 uur) is het een storing
-
-### Server
-
-**Verbeterd**
-
-- Support: de diagnose uit de app is uitgebreider en adressen en servernamen worden er beter uit gehaald
-
-## Versie 1.0.1 · Build 146
-_24 oktober 2026_
-
-### Alle apps en de website
-
-**Nieuw**
-
-- Support in de app (Instellingen → Support): je tickets in Open, In behandeling en Gesloten bekijken, reageren, sluiten en een nieuw ticket maken, met een badge bij een nieuw antwoord
-- Diagnose in Instellingen: startdiagnose en app-diagnose met je apparaat, systeem, netwerk, opslag en geheugen, zonder persoonsgegevens met één knop naar support te sturen
-- Servers vernieuwen in het profielmenu, boven Wissel profiel
-
-**Verbeterd**
-
-- Instellingen opnieuw ingedeeld in tabs: Algemeen, Afspelen, Taal en ondertitels, Servers, Profielen en kinderslot, Account, Koppelingen, Support, Diagnose en Over
-- De tv-gids wordt samen met je servers bijgewerkt; is hij verlopen, dan zie je een melding met Bijwerken
-- Windows-apparaten heten Windows, met een eigen icoon, in de apparatenlijst en bij Wie kijkt er nu
+- Titels die je na zoeken aan Mijn lijst toevoegt (ook van een andere server of een aanbeveling) staan er meteen in, ook op je andere apparaten
 
 ### Alle apps, de website en de server
 
@@ -319,6 +236,18 @@ _24 oktober 2026_
 
 - Pincodes worden alleen nog als beveiligde hash bewaard en gesynchroniseerd en zijn niet meer terug te lezen
 - Profielen synchroniseren versleuteld via de Bingr-server
+- Inloggen is beter beschermd tegen raden, met een duidelijke melding bij te veel pogingen
+- Een nieuw wachtwoord moet minstens 8 tekens hebben
+
+### iOS, iPadOS, tvOS, macOS, Windows en Website
+
+**Verbeterd**
+
+- Zoeken toont ook treffers uit verborgen categorieën, onderaan
+
+**Opgelost**
+
+- Series en films van grote of trage Xtream-servers worden los van elkaar opgehaald, met meer tijd en een nieuwe poging; een trage serieslijst houdt films en zenders niet meer op
 
 ### iOS, iPadOS, macOS, Android, Windows en Website
 
@@ -326,7 +255,17 @@ _24 oktober 2026_
 
 - Pushmelding bij een antwoord van support; tikken opent het ticket
 
+### Android, Android TV, Windows en Website
+
+**Verbeterd**
+
+- Grote servers laden sneller en met veel minder geheugen; verborgen categorieën worden niet meer ingelezen
+
 ### Windows
+
+**Nieuw**
+
+- Bingr voor Windows: Installeer Bingr op je Windows 10- of 11-pc en kijk je zenders, films en series in een eigen venster, met volledig scherm, mediatoetsen en je Bingr-account (inloggen met e-mail of koppelcode)
 
 **Verbeterd**
 
@@ -336,83 +275,28 @@ _24 oktober 2026_
 
 **Verbeterd**
 
+- Synchroniseren van Mijn lijst, voortgang en geschiedenis gebeurt op de achtergrond, zonder haperingen, ook bij een groot profiel
 - Na 5 foute pincodes geldt ook in de webspeler een oplopende wachttijd
-
-### Server
-
-**Verbeterd**
-
-- Kijkgeschiedenis, statistieken en supportberichten staan versleuteld opgeslagen
-
-**Opgelost**
-
-- Profielfoto's zijn beter afgeschermd per account
-
-## Versie 1.0.1 · Build 145
-_24 oktober 2026_
-
-### Alle apps en de website
-
-**Nieuw**
-
-- Na het kiezen van een profiel vraagt Bingr of je je servers nu wilt bijwerken (Nu bijwerken of Later); je bewaarde lijst staat meteen klaar
-- Nieuwe instelling Servers laden bij openen: Vragen, Altijd of Nooit, alleen handmatig (per apparaat)
-
-**Verbeterd**
-
-- Geen automatisch verversen op tijd meer: de vernieuwtermijn (elke dag, week enz.) is vervallen; je kiest zelf wanneer, of vernieuwt handmatig
-- Bijwerken gaat één server tegelijk op de achtergrond, de open server eerst, en nooit tijdens het afspelen
-
-## Versie 1.0.1 · Build 142
-_23 oktober 2026_
-
-### Alle apps en de website
-
-**Verbeterd**
-
-- Nieuw op Bingr staat op de plek van Nieuw toegevoegd, met Film of Serie op elke tegel
-- Verder kijken toont de cover van de film of serie
-
-**Opgelost**
-
-- Titels die je na zoeken aan Mijn lijst toevoegt (ook van een andere server of een aanbeveling) staan er meteen in, ook op je andere apparaten
-
-### Alle apps, de website en de server
-
-**Verbeterd**
-
-- Inloggen is beter beschermd tegen raden, met een duidelijke melding bij te veel pogingen
-- Een nieuw wachtwoord moet minstens 8 tekens hebben
-
-### Windows en Website
-
-**Verbeterd**
-
 - De webspeler is strenger beveiligd: alle scripts komen van Bingr zelf
 
 ### Website en Server
 
 **Verbeterd**
 
+- Statuspagina: een mislukte build geeft niet meer meteen een grote storing; alleen de echte build telt, en pas na twee mislukte builds op rij (of na 2 uur) is het een storing
 - Een supportticket koppel je aan je account en is alleen voor jou zichtbaar
 
 ### Server
 
 **Verbeterd**
 
+- Een diagnose bij een supportvraag laat nu zien waar de app bij het starten en bijwerken op wacht, hoeveel van je catalogus verborgen is en of het afspelen haperde
+- Mails van Bingr: de afbeelding staat niet meer in een donker kader en een afbeelding die niet laadt geeft geen groot leeg vlak meer
+- Support: de diagnose uit de app is uitgebreider en adressen en servernamen worden er beter uit gehaald
+- Kijkgeschiedenis, statistieken en supportberichten staan versleuteld opgeslagen
 - De webproxy werkt alleen nog voor je eigen servers, met limieten per account
-
-## Versie 1.0.1 · Build 140
-_23 oktober 2026_
-
-### Windows
-
-**Nieuw**
-
-- Bingr voor Windows: Installeer Bingr op je Windows 10- of 11-pc en kijk je zenders, films en series in een eigen venster, met volledig scherm, mediatoetsen en je Bingr-account (inloggen met e-mail of koppelcode)
-
-### Server
 
 **Opgelost**
 
+- Profielfoto's zijn beter afgeschermd per account
 - Mails aan support@bingr.online worden weer altijd een ticket, ook als ze al gelezen waren; reacties komen in het bestaande ticket en niets wordt dubbel geïmporteerd
