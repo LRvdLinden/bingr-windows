@@ -4,6 +4,15 @@ Alle versies van Bingr voor Windows (installer voor Windows 10 en 11). De app to
 
 Per build, ingedeeld per apparaatsoort: **Nieuw**, **Verbeterd** en **Opgelost**.
 
+## Versie 1.1.4 · Build 202
+_30 november 2026_
+
+### Windows
+
+**Verbeterd**
+
+- Versie 1.1.4, gelijk aan de andere Bingr-apps.
+
 ## Versie 1.1.3 · Build 201
 _29 november 2026_
 
