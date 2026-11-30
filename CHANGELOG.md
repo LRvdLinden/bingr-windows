@@ -4,6 +4,21 @@ Alle versies van Bingr voor Windows (installer voor Windows 10 en 11). De app to
 
 Per build, ingedeeld per apparaatsoort: **Nieuw**, **Verbeterd** en **Opgelost**.
 
+## Versie 1.1.4 · Build 205
+_30 november 2026_
+
+### Windows
+
+**Verbeterd**
+
+- Trakt: wat je kijkt in de webspeler komt betrouwbaarder in je Trakt-geschiedenis, ook bij opnieuw kijken en bij een haperende verbinding.
+
+### Server
+
+**Opgelost**
+
+- De Trakt-koppeling in je account blijft behouden als meerdere apparaten tegelijk verversen.
+
 ## Versie 1.1.4 · Build 202
 _30 november 2026_
 
