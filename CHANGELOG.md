@@ -4,8 +4,17 @@ Alle versies van Bingr voor Windows (installer voor Windows 10 en 11). De app to
 
 Per versie (met het nieuwste buildnummer van die versie), ingedeeld per apparaatsoort: **Nieuw**, **Verbeterd** en **Opgelost**.
 
-## Versie 1.1.5 · Build 208
-_30 november 2026_
+## Versie 1.1.8 · Build 224
+_8 december 2026_
+
+### Alle apps en de website
+
+**Nieuw**
+
+- Wissel van server direct vanuit het profielmenu: bij twee of meer servers staan al je servers in de lijst, met een vinkje bij de actieve. Zonder eerst naar Instellingen te gaan.
+
+## Versie 1.1.5 · Build 210
+_1 december 2026_
 
 ### Alle apps en de website
 
@@ -34,7 +43,6 @@ _30 november 2026_
 **Opgelost**
 
 - De Trakt-koppeling in je account blijft behouden als meerdere apparaten tegelijk verversen.
-- Accounts die een proef of abonnement hadden dat is afgelopen of niet is verlengd, krijgen de 48 uur zonder plan pas vanaf het einde daarvan, niet meer vanaf het aanmaken van het account. Een account dat nooit een plan had, telt zoals eerder vanaf het aanmaken.
 
 ## Versie 1.1.3 · Build 201
 _29 november 2026_
@@ -48,6 +56,7 @@ _29 november 2026_
 
 **Verbeterd**
 
+- Bekeken geldt over al je servers: dezelfde film of serie op een andere server telt ook als bekeken (en het aantal bekeken afleveringen klopt), ook als die titel daar geen jaar of een ander jaar heeft.
 - Live TV-gids opgeruimd: één menuknop met Alle zenders (kies een andere categorie), Radio, Multiview en Lijstweergave, een aparte zoekknop, alleen de gekozen dag als pil en alleen de dagen waarvan terugkijk-historie is. Programmategels tonen een afbeelding van het programma waar de gids die meegeeft.
 - Nergens meer emoji's: pictogrammen in de app zijn nu echte iconen.
 - Verder kijken: de tegel Nieuwe aflevering werkt nu voor alle series in je lijst op al je servers, ook als je een eerdere aflevering hebt overgeslagen, en wordt elke 2 uur ververst.
@@ -66,7 +75,6 @@ _29 november 2026_
 
 **Verbeterd**
 
-- Bekeken geldt over al je servers: dezelfde film of serie op een andere server telt ook als bekeken (en het aantal bekeken afleveringen klopt), ook als die titel daar geen jaar of een ander jaar heeft.
 - Serie-detailpagina opgeruimd: één voortgang naast de seizoenknop ("4 van 6 bekeken") met één dunne balk in plaats van twee, het percentage van de hele serie als kleine grijze regel, en een seizoenkeuze met per seizoen de status (Alles bekeken, N van M bekeken, Nog niet gekeken).
 
 **Opgelost**
