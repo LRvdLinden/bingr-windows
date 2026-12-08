@@ -4,7 +4,17 @@ Alle versies van Bingr voor Windows (installer voor Windows 10 en 11). De app to
 
 Per versie (met het nieuwste buildnummer van die versie), ingedeeld per apparaatsoort: **Nieuw**, **Verbeterd** en **Opgelost**.
 
-## Versie 1.1.8 · Build 225
+## Versie 1.1.9 · Build 225
+_8 december 2026_
+
+### Alle apps en de website
+
+**Verbeterd**
+
+- Verversen is lichter: heeft je aanbieder niets veranderd, dan worden zenders, films en series niet opnieuw verwerkt en getekend en wordt alleen de tv-gids bijgewerkt.
+- Een veranderde lijst verschijnt pas als je niet in Live TV, de tv-gids of de speler zit, zodat de app niet hapert tijdens het bijwerken.
+
+## Versie 1.1.8 · Build 224
 _8 december 2026_
 
 ### Alle apps en de website
@@ -12,11 +22,6 @@ _8 december 2026_
 **Nieuw**
 
 - Wissel van server direct vanuit het profielmenu: bij twee of meer servers staan al je servers in de lijst, met een vinkje bij de actieve. Zonder eerst naar Instellingen te gaan.
-
-**Verbeterd**
-
-- Verversen is lichter: heeft je aanbieder niets veranderd, dan worden zenders, films en series niet opnieuw verwerkt en getekend en wordt alleen de tv-gids bijgewerkt.
-- Een veranderde lijst verschijnt pas als je niet in Live TV, de tv-gids of de speler zit, zodat de app niet hapert tijdens het bijwerken.
 
 ## Versie 1.1.5 · Build 210
 _1 december 2026_

@@ -1,7 +1,7 @@
 {
   "name": "bingr-windows",
   "private": true,
-  "version": "1.1.8",
+  "version": "1.1.9",
   "description": "Bingr voor Windows (Tauri v2 rond de webspeler op bingr.online)",
   "license": "UNLICENSED",
   "scripts": {
