@@ -2,7 +2,7 @@
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "Bingr",
   "mainBinaryName": "Bingr",
-  "version": "1.1.7+224",
+  "version": "1.1.8+224",
   "identifier": "nl.lrvdlinden.bingr.windows",
   "build": {
     "frontendDist": "../ui"
