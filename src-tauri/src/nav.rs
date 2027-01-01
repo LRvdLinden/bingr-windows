@@ -30,6 +30,18 @@ pub fn external_ok(u: &Url) -> bool {
     matches!(u.scheme(), "http" | "https" | "mailto")
 }
 
+/// Een antwoord met HTTP 5xx (server of hoster heeft een storing) telt niet als online: de offline-pagina probeert het opnieuw,
+/// in plaats van de foutpagina van de server te tonen.
+pub fn server_error(http: i32) -> bool {
+    (500..=599).contains(&http)
+}
+
+/// Moet na een afgeronde navigatie de offline-pagina komen? `success` = IsSuccess van WebView2, `net_or_tls` = de fout is een
+/// netwerk- of TLS-/certificaatfout (geen verbinding, verkeerd of verlopen certificaat), `http` = HTTP-statuscode (0 = onbekend).
+pub fn show_offline(success: bool, net_or_tls: bool, http: i32) -> bool {
+    if success { server_error(http) } else { net_or_tls }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -63,6 +75,20 @@ mod tests {
         assert!(!ok("http://tauri.localhost.evil.example/"));
         assert!(!ok("file:///C:/Windows/"));
         assert!(!ok("data:text/html,hoi"));
+    }
+
+    #[test]
+    fn offline_of_niet() {
+        // 5xx telt niet als online, ook al is de navigatie "geslaagd"
+        assert!(server_error(500) && server_error(502) && server_error(503) && server_error(599));
+        assert!(!server_error(200) && !server_error(301) && !server_error(404) && !server_error(499) && !server_error(600) && !server_error(0));
+        assert!(show_offline(true, false, 503));
+        assert!(!show_offline(true, false, 200) && !show_offline(true, false, 404) && !show_offline(true, false, 0));
+        // mislukte navigatie: netwerk- en TLS-/certificaatfouten naar de offline-pagina, andere fouten (bijv. geannuleerd) niet
+        assert!(show_offline(false, true, 0));
+        assert!(!show_offline(false, false, 0));
+        // een HTTP-status telt bij een mislukte navigatie niet mee
+        assert!(!show_offline(false, false, 503));
     }
 
     #[test]

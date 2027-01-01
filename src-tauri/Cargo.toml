@@ -6,6 +6,11 @@ authors = ["PixelForges"]
 edition = "2021"
 publish = false
 
+[features]
+# alleen voor de rooktest in CI (tools/smoke.ps1): schrijft geladen adressen en gebeurtenissen naar BINGR_DEBUG_LOG.
+# Niet in de installer die gebruikers krijgen (zie .github/workflows/build.yml).
+smoke-log = []
+
 [build-dependencies]
 tauri-build = { version = "2.7", features = [] }
 

@@ -86,13 +86,11 @@
   function tryOpen() {
     if (busy) return;
     busy = true; spin.hidden = false;
-    var ctl = typeof AbortController === 'function' ? new AbortController() : null;
-    var t = setTimeout(function () { if (ctl) ctl.abort(); }, 8000);
-    // no-cors: alleen "is de server bereikbaar"; het antwoord zelf is niet nodig
-    fetch(PROBE + '?t=' + Date.now(), { mode: 'no-cors', cache: 'no-store', signal: ctl ? ctl.signal : undefined })
-      .then(function () { location.replace(PLAYER); })
-      .catch(function () { busy = false; offline(); })
-      .then(function () { clearTimeout(t); });
+    // build 235: een 5xx-antwoord telt niet als online (ui/probe.js); geen verbinding of een TLS-fout ook niet
+    window.BingrProbe.probe(function (u, init) { return fetch(u, init); }, PROBE, 8000)
+      .then(function (online) {
+        if (online) location.replace(PLAYER); else { busy = false; offline(); }
+      });
   }
   document.getElementById('retry').addEventListener('click', function () { busy = false; tryOpen(); });
   window.addEventListener('online', function () { busy = false; tryOpen(); });

@@ -9,8 +9,8 @@ servers (M3U, Xtream, MAC), Live TV, films en series, profielen, Mijn lijst en s
   Nederlands of Engels volgens de taal van Windows, met snelkoppeling in Start en verwijderen via *Apps*.
 - **App-gegevens:** naam *Bingr*, uitgever *PixelForges*, identifier `nl.lrvdlinden.bingr.windows`, icoon uit de
   Bingr-brand (`bingr-beheer/presskit/brand/app-icons/AppIcon-1024.png`, met afgeronde hoeken; `src-tauri/icons/`).
-- **Versie:** `version.properties` (`BINGR_VERSION=1.1.3`, `BINGR_BUILD=194`); bestandsversie van app en installer
-  `1.1.3.194`. Zie [CLAUDE.md](CLAUDE.md) voor de buildnummer-reeks.
+- **Versie:** `version.properties` (nu `BINGR_VERSION=1.1.9`, `BINGR_BUILD=227`); bestandsversie van app en installer
+  `<versie>.<build>`, nu `1.1.9.227`. Zie [CLAUDE.md](CLAUDE.md) voor de buildnummer-reeks.
 
 ## Aanpak: live webspeler in plaats van een gebundelde kopie
 
@@ -34,7 +34,7 @@ Wat de schil zelf doet (`src-tauri/src/main.rs`, `inject.js`, `nav.rs`):
 | Onderdeel | Hoe |
 |---|---|
 | Volledig scherm | Het HTML5-volledig-scherm van de speler maakt ook het **venster** volledig scherm (WebView2 `ContainsFullScreenElementChanged`); Esc gaat terug. F11 zet de pagina volledig scherm. |
-| Mediatoetsen | Afspelen/pauze, stop, volgende en vorige (globale sneltoetsen) roepen de MediaSession-acties van de speler aan (volgende/vorige = zender zappen bij Live TV, volgende aflevering bij series). Heeft een andere app de toetsen al (bv. Spotify), dan slaat Bingr ze over. |
+| Mediatoetsen | Afspelen/pauze, stop, volgende en vorige (globale sneltoetsen) roepen de MediaSession-acties van de speler aan (volgende/vorige = zender zappen bij Live TV, volgende aflevering bij series). Bingr legt ze alleen vast zolang het venster focus heeft of er iets afspeelt (WebView2 `IsDocumentPlayingAudio`); daarbuiten zijn ze vrij voor bv. Spotify (build 235, `src-tauri/src/media.rs`). Heeft een andere app de toetsen al, dan slaat Bingr ze over. |
 | Links | In het venster blijven alleen `bingr.online/web`, `/account`, `/koppelen`, `/bevestigen` en `/reset`. Andere links (upgrade/betalen, support, Trakt, Plex, TMDb, YouTube) openen in de standaardbrowser; `window.open` ook. |
 | Eén exemplaar | Een tweede start brengt het bestaande venster naar voren. |
 | Venster | Grootte en positie worden onthouden; zwarte achtergrond (geen witte flits). |

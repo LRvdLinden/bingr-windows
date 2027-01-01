@@ -6,6 +6,9 @@
 # runner), dan alleen een waarschuwing.
 param(
   [Parameter(Mandatory = $true)][string]$Installer,
+  # build 235: de rooktest-build (feature smoke-log) met het logboek; gaat over de geïnstalleerde Bingr.exe heen. De installer
+  # zelf schrijft geen logboek meer.
+  [string]$SmokeExe = '',
   [Parameter(Mandatory = $true)][string]$OutDir
 )
 $ErrorActionPreference = 'Stop'
@@ -21,6 +24,11 @@ if ($p.ExitCode -ne 0) { Fail "installer gaf exitcode $($p.ExitCode)" }
 $dir = Join-Path $env:LOCALAPPDATA 'Bingr'
 $exe = Get-ChildItem $dir -Filter *.exe -ErrorAction SilentlyContinue | Where-Object { $_.Name -notmatch '^uninstall' } | Select-Object -First 1
 if (-not $exe) { Fail "geen Bingr.exe in $dir na installeren" }
+if ($SmokeExe) {
+  if (-not (Test-Path $SmokeExe)) { Fail "rooktest-build niet gevonden: $SmokeExe" }
+  Copy-Item $SmokeExe $exe.FullName -Force
+  Write-Host "Rooktest-build met logboek over de geïnstalleerde $($exe.Name) gezet"
+}
 $lnk = @(Get-ChildItem "$env:APPDATA\Microsoft\Windows\Start Menu\Programs" -Recurse -Filter 'Bingr*.lnk' -ErrorAction SilentlyContinue)
 $v = $exe.VersionInfo
 Write-Host "Geïnstalleerd: $($exe.Name) $($v.FileVersion) ($($v.ProductName)); snelkoppelingen in Start: $($lnk.Count)"

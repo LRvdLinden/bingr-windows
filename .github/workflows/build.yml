@@ -50,6 +50,10 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit 1 }
           node --check ui/app.js
           if ($LASTEXITCODE -ne 0) { exit 1 }
+          node --check ui/probe.js
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          node tools/probe_test.js
+          if ($LASTEXITCODE -ne 0) { exit 1 }
           foreach ($f in 'tools/sign.ps1', 'tools/smoke.ps1') {
             $err = $null; [System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path $f), [ref]$null, [ref]$err) | Out-Null
             if ($err) { $err | ForEach-Object { Write-Host "::error file=$f::$($_.Message)" }; exit 1 }
@@ -90,6 +94,10 @@ jobs:
           PFX_B64: ${{ secrets.WINDOWS_CERT_PFX_BASE64 }}
           PFX_PW: ${{ secrets.WINDOWS_CERT_PASSWORD }}
           DLIB_VERSION: '1.0.128'
+          # SHA-256 van het .nupkg van precies deze versie (build 235). Gecontroleerd tegen de SHA-512 in de NuGet-catalogus
+          # (packageHash van Microsoft.ArtifactSigning.Client 1.0.128). Bij een nieuwe DLIB_VERSION opnieuw bepalen:
+          # curl -sSL https://api.nuget.org/v3-flatcontainer/microsoft.artifactsigning.client/<versie>/microsoft.artifactsigning.client.<versie>.nupkg | sha256sum
+          DLIB_SHA256: '74bd7d27e6ce1051409c38d9b46bc8df0400ecd643d51ffbf2ac00869061e40b'
         run: |
           $mode = ''
           if ($env:AZURE_TENANT_ID -and $env:AZURE_CLIENT_ID -and $env:AZURE_CLIENT_SECRET -and $env:AS_ENDPOINT -and $env:AS_ACCOUNT -and $env:AS_PROFILE) {
@@ -98,6 +106,9 @@ jobs:
             New-Item -ItemType Directory -Force -Path $pkg | Out-Null
             $url = "https://api.nuget.org/v3-flatcontainer/microsoft.artifactsigning.client/$env:DLIB_VERSION/microsoft.artifactsigning.client.$env:DLIB_VERSION.nupkg"
             Invoke-WebRequest -Uri $url -OutFile "$pkg\client.zip"
+            # ondertekenen laadt deze DLL in het bouwproces: alleen met de vastgezette hash
+            $got = (Get-FileHash "$pkg\client.zip" -Algorithm SHA256).Hash.ToLower()
+            if ($got -ne $env:DLIB_SHA256.ToLower()) { Write-Host "::error title=Ondertekenen::Microsoft.ArtifactSigning.Client $env:DLIB_VERSION heeft SHA-256 $got, verwacht $env:DLIB_SHA256. Niet gebruikt."; exit 1 }
             Expand-Archive "$pkg\client.zip" -DestinationPath "$pkg\x" -Force
             $dlib = Get-ChildItem "$pkg\x" -Recurse -Filter Azure.CodeSigning.Dlib.dll | Where-Object { $_.FullName -match '\\x64\\' } | Select-Object -First 1
             if (-not $dlib) { Write-Host "::error::Azure.CodeSigning.Dlib.dll (x64) niet gevonden in Microsoft.ArtifactSigning.Client $env:DLIB_VERSION"; exit 1 }
@@ -152,6 +163,20 @@ jobs:
           Copy-Item $exe.FullName $out
           "INSTALLER=$((Resolve-Path $out).Path)" >> $env:GITHUB_ENV
 
+      # build 235: het logboek voor de rooktest (BINGR_DEBUG_LOG) zit alleen in deze aparte build (feature smoke-log), niet in de
+      # installer die gebruikers krijgen. tools/smoke.ps1 zet deze Bingr.exe over de geïnstalleerde heen.
+      - name: Rooktest-build (met logboek, niet voor gebruikers)
+        run: |
+          $env:CARGO_TARGET_DIR = "$env:RUNNER_TEMP\smoke-target"
+          npx tauri build --ci --no-bundle --features smoke-log 2>&1 | Tee-Object "$env:RUNNER_TEMP\logs\smoke-build.log"
+          if ($LASTEXITCODE -ne 0) {
+            Select-String -Path "$env:RUNNER_TEMP\logs\smoke-build.log" -Pattern '^error|error\[|Error ' | Select-Object -First 30 | ForEach-Object { Write-Host "::error::$($_.Line.Substring(0, [Math]::Min(400, $_.Line.Length)))" }
+            exit 1
+          }
+          $smoke = Get-ChildItem "$env:RUNNER_TEMP\smoke-target\release" -Filter *.exe | Where-Object { $_.Name -match '^(bingr|Bingr)\.exe$' } | Select-Object -First 1
+          if (-not $smoke) { Write-Host '::error::rooktest-build: Bingr.exe niet gevonden'; exit 1 }
+          "SMOKE_EXE=$($smoke.FullName)" >> $env:GITHUB_ENV
+
       - name: Installer controleren
         run: |
           $f = Get-Item $env:INSTALLER
@@ -181,7 +206,7 @@ jobs:
 
       - name: Rooktest (installeren, starten, verwijderen)
         run: |
-          pwsh -NoProfile -File tools/smoke.ps1 -Installer $env:INSTALLER -OutDir "$env:RUNNER_TEMP\logs" 2>&1 | Tee-Object "$env:RUNNER_TEMP\logs\smoke.log"
+          pwsh -NoProfile -File tools/smoke.ps1 -Installer $env:INSTALLER -SmokeExe $env:SMOKE_EXE -OutDir "$env:RUNNER_TEMP\logs" 2>&1 | Tee-Object "$env:RUNNER_TEMP\logs\smoke.log"
           if ($LASTEXITCODE -ne 0) { exit 1 }
 
       # Pakketten staan nooit (onversleuteld) op GitHub. Versleuteld naar de PRIVÉ repo LRvdLinden/bingr-inbox
