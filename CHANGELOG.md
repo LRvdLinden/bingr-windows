@@ -4,14 +4,39 @@ Alle versies van Bingr voor Windows (installer voor Windows 10 en 11). De app to
 
 Per versie (met het nieuwste buildnummer van die versie), ingedeeld per apparaatsoort: **Nieuw**, **Verbeterd** en **Opgelost**.
 
-## Versie 1.1.9 · Build 227
-_8 december 2026_
+## Versie 1.1.13 · Build 235
+_1 januari 2027_
+
+### iOS, iPadOS, tvOS, macOS, Android, Android TV, Website en Server
+
+**Opgelost**
+
+- Een stream blijft niet meer bezet nadat je stopt: de app meldt zich altijd af, ook bij een wegvallende verbinding of een fout. Een vastgelopen apparaat geeft zijn plek sneller vrij, zodat je niet ten onrechte "geen vrije plekken" ziet.
+
+### Windows
+
+**Verbeterd**
+
+- Mediatoetsen blijven vrij voor andere apps zoals Spotify, tenzij Bingr focus heeft of afspeelt. Bij een serverstoring of certificaatfout toont Bingr de offline-pagina.
+
+### Server
+
+**Verbeterd**
+
+- Minder dubbele pushmeldingen.
+
+**Opgelost**
+
+- Synchronisatie van Mijn lijst en BingrTV-keuzes verliest geen wijzigingen meer als je tegelijk op meerdere apparaten werkt.
+
+## Versie 1.1.9 · Build 231
+_9 december 2026_
 
 ### Alle apps, de website en de server
 
 **Nieuw**
 
-- BingrTV: eigen video's van Bingr in een eigen categorie in Live TV én in Series, met het BingrTV-logo in de categoriebalk en een watermerk tijdens het afspelen. Je ziet BingrTV zodra je een server hebt toegevoegd, niet in kinderprofielen, en je kunt het uitzetten in de instellingen. Nieuwe video's komen er vanzelf bij.
+- BingrTV: eigen video's van Bingr in een eigen categorie in Live TV én in Series, met het BingrTV-logo in de categoriebalk en een watermerk tijdens het afspelen. In Live TV is elke video een extra tv-programma; in Series staan ze als series met seizoenen en afleveringen. Je ziet BingrTV zodra je een server hebt toegevoegd, niet in kinderprofielen, en je kunt het uitzetten in de instellingen. Nieuwe video's komen er vanzelf bij.
 
 ### Alle apps en de website
 
